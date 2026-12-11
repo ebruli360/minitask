@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniTask</title>
+  <style>
+/* ---------- Renkler ---------- */
+:root {
+  --mor: #8b6fe0;
+  --lila: #e9defc;
+  --pembe: #ffdcec;
+  --mint: #d3f5e3;
+  --sari: #fff4bd;
+  --yazi: #34264f;
+  --soluk: #6e6088;
+  --golge: 0 8px 24px rgba(86, 60, 140, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 32px 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--yazi);
+  background:
+    radial-gradient(circle at 10% 10%, var(--lila), transparent 45%),
+    radial-gradient(circle at 90% 20%, var(--pembe), transparent 40%),
+    radial-gradient(circle at 80% 90%, var(--mint), transparent 45%),
+    radial-gradient(circle at 10% 90%, var(--sari), transparent 40%),
+    #fbf9ff;
+  background-attachment: fixed;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ---------- Üst bölüm ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #d9c8fb, #fbd3ea);
+  box-shadow: var(--golge);
+}
+
+/* Dekoratif daireler */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero::before {
+  width: 140px;
+  height: 140px;
+  top: -50px;
+  right: -30px;
+  background: var(--sari);
+}
+
+.hero::after {
+  width: 64px;
+  height: 64px;
+  right: 80px;
+  bottom: -24px;
+  background: var(--mint);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: white;
+  background: var(--mor);
+  border-radius: 11px;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+/* ---------- İstatistik kartları ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  font-size: 0.85rem;
+  border-radius: 18px;
+  box-shadow: var(--golge);
+  transition: transform 0.2s;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.stat strong {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.stat-icon  { font-size: 1.2rem; }
+.stat-total { background: var(--lila); }
+.stat-done  { background: var(--mint); }
+.stat-left  { background: var(--sari); }
+
+/* ---------- Beyaz kartlar ---------- */
+.card {
+  padding: 22px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: var(--golge);
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+#progress-text {
+  font-weight: 800;
+  color: var(--mor);
+}
+
+/* ---------- İlerleme çubuğu ---------- */
+progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  appearance: none;
+  border: none;
+  border-radius: 99px;
+  background: var(--lila);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--lila);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--mor), #ef8fc0);
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+progress::-moz-progress-bar {
+  background: var(--mor);
+  border-radius: 99px;
+}
+
+/* ---------- Görev ekleme ---------- */
+form {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--lila);
+  border-radius: 18px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: var(--mor);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--yazi);
+  outline-offset: 2px;
+}
+
+form button {
+  padding: 12px 22px;
+  color: white;
+  background: #7657d1;
+}
+
+form button:hover {
+  box-shadow: 0 6px 16px rgba(118, 87, 209, 0.4);
+}
+
+/* ---------- Görev listesi ---------- */
+ul {
+  list-style: none;
+  margin-top: 16px;
+}
+
+/* Liste boşken gösterilen mesaj */
+ul:empty::after {
+  content: "🌱 Henüz görev yok. İlk görevini ekle!";
+  display: block;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--soluk);
+  border: 2px dashed var(--lila);
+  border-radius: 16px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+  background: #faf8ff;
+  border: 1px solid var(--lila);
+  border-left: 6px solid var(--mor);
+  border-radius: 16px;
+  transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+li:nth-child(3n+2) { border-left-color: #ef8fc0; }
+li:nth-child(3n)   { border-left-color: #62c99a; }
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--golge);
+}
+
+li input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mor);
+  cursor: pointer;
+}
+
+li span {
+  flex: 1;
+  min-width: 0;
+}
+
+li.done {
+  background: #f1fbf6;
+}
+
+.done span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.delete {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: #9d2c5e;
+  background: var(--pembe);
+}
+
+.delete::before {
+  content: "🗑 ";
+}
+
+.delete:hover {
+  background: #ffc4de;
+}
+
+/* ---------- Küçük ekranlar ---------- */
+@media (max-width: 480px) {
+  body       { padding: 16px 12px; }
+  .hero      { padding: 22px 18px; }
+  h1         { font-size: 1.6rem; }
+  .card      { padding: 16px; }
+  .stats     { gap: 8px; }
+  .stat      { padding: 12px 6px; align-items: center; font-size: 0.72rem; }
+  form       { flex-direction: column; }
+  #task-input { flex: none; }
+  li         { padding: 12px; gap: 10px; }
+}
+
+/* Hareket istemeyen kullanıcılar için animasyonları kapat */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Geniş ekranlar: iki sütunlu panel ---------- */
+@media (min-width: 900px) {
+  .app {
+    max-width: 1200px;
+    grid-template-columns: 380px minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Üst bölüm iki sütunu da kaplar */
+  .hero {
+    grid-column: 1 / -1;
+  }
+
+  /* Sol sütun: istatistikler ve ilerleme */
+  .stats {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .stat {
+    padding: 14px 10px;
+    align-items: center;
+  }
+
+  .app > .card:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* Sağ sütun: görevler */
+  .app > .card:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 2 / 5;
+  }
+}
+
+/* ---------- Filtre butonları ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.filters button {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  color: var(--yazi);
+  background: var(--lila);
+}
+
+.filters button.active {
+  color: white;
+  background: #7657d1;
+}
+
+li[hidden] {
+  display: none;
+}
+</style>
+</head>
+<body>
+  <main class="app">
+    <!-- Üst bölüm: logo ve karşılama -->
+    <header class="hero">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">✓</span>
+        MiniTask
+      </div>
+      <h1>Hoş geldin! 👋</h1>
+      <p>Küçük adımlarla büyük işler başarılır. Bugün neler yapacaksın?</p>
+    </header>
+
+    <!-- İstatistik kartları -->
+    <section class="stats" aria-label="Görev istatistikleri">
+      <div class="stat stat-total">
+        <span class="stat-icon" aria-hidden="true">📋</span>
+        <strong id="total-count">0</strong>
+        <span>Toplam</span>
+      </div>
+      <div class="stat stat-done">
+        <span class="stat-icon" aria-hidden="true">✅</span>
+        <strong id="done-count">0</strong>
+        <span>Tamamlanan</span>
+      </div>
+      <div class="stat stat-left">
+        <span class="stat-icon" aria-hidden="true">⏳</span>
+        <strong id="left-count">0</strong>
+        <span>Kalan</span>
+      </div>
+    </section>
+
+    <!-- İlerleme çubuğu -->
+    <section class="card">
+      <div class="card-title">
+        <h2>🎯 Günlük ilerleme</h2>
+        <span id="progress-text">%0</span>
+      </div>
+      <progress id="progress" value="0" max="100" aria-label="Günlük ilerleme"></progress>
+    </section>
+
+    <!-- Görev ekleme ve liste -->
+    <section class="card">
+      <div class="card-title">
+        <h2>📝 Görevlerim</h2>
+      </div>
+
+      <form id="task-form">
+        <input id="task-input" type="text" placeholder="Yeni görev yaz..." aria-label="Yeni görev" autocomplete="off">
+        <button type="submit">＋ Ekle</button>
+      </form>
+
+      <div class="filters" aria-label="Görevleri filtrele">
+        <button type="button" data-filter="all" class="active">Tümü</button>
+        <button type="button" data-filter="open">Aktif</button>
+        <button type="button" data-filter="done">Tamamlanan</button>
+      </div>
+
+      <ul id="task-list"></ul>
+    </section>
+  </main>
+
+  <script>
+// 1) Sayfadaki parçaları bul
+const form = document.getElementById("task-form");
+const input = document.getElementById("task-input");
+const list = document.getElementById("task-list");
+const totalCount = document.getElementById("total-count");
+const doneCount = document.getElementById("done-count");
+const leftCount = document.getElementById("left-count");
+const progress = document.getElementById("progress");
+const progressText = document.getElementById("progress-text");
+const filterButtons = document.querySelectorAll(".filters button");
+
+let currentFilter = "all"; // seçili filtre: all, open veya done
+
+// Seçili filtreye uymayan görevleri gizle
+function applyFilter() {
+  list.querySelectorAll("li").forEach(function (item) {
+    const isDone = item.classList.contains("done");
+    item.hidden =
+      (currentFilter === "open" && isDone) ||
+      (currentFilter === "done" && !isDone);
+  });
+}
+
+// Filtre butonlarına tıklanınca
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    currentFilter = button.dataset.filter;
+    filterButtons.forEach(function (other) {
+      other.classList.toggle("active", other === button);
+    });
+    applyFilter();
+  });
+});
+
+// Görevleri sayıp kartları ve ilerleme çubuğunu güncelle
+function updateCounter() {
+  const total = list.querySelectorAll("li").length;
+  const done = list.querySelectorAll("li.done").length;
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+  totalCount.textContent = total;
+  doneCount.textContent = done;
+  leftCount.textContent = total - done;
+  progress.value = percent;
+  progressText.textContent = "%" + percent;
+
+  applyFilter(); // liste değiştiyse filtreyi yeniden uygula
+}
+
+// Listedeki görevleri tarayıcıya kaydet
+function saveTasks() {
+  const tasks = [];
+  list.querySelectorAll("li").forEach(function (item) {
+    tasks.push({
+      text: item.querySelector("span").textContent,
+      done: item.classList.contains("done")
+    });
+  });
+  localStorage.setItem("minitask", JSON.stringify(tasks));
+}
+
+// Bir görev satırı oluşturup listeye ekle
+function addTask(text, done) {
+  const item = document.createElement("li");
+  item.classList.toggle("done", done);
+
+  // Tamamlandı kutucuğu
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = done;
+  checkbox.addEventListener("change", function () {
+    item.classList.toggle("done", checkbox.checked);
+    updateCounter();
+    saveTasks();
+  });
+
+  // Görevin yazısı
+  const label = document.createElement("span");
+  label.textContent = text;
+
+  // Silme butonu
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "delete";
+  deleteButton.textContent = "Sil";
+  deleteButton.addEventListener("click", function () {
+    // Önce onay iste; "İptal" denirse hiçbir şey yapma
+    if (!confirm('"' + text + '" görevi silinsin mi?')) return;
+    item.remove();
+    updateCounter();
+    saveTasks();
+  });
+
+  // Üç parçayı satırın içine koy
+  item.append(checkbox, label, deleteButton);
+  list.appendChild(item);
+}
+
+// 2) Form gönderilince (Ekle butonu veya Enter) çalış
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); // sayfanın yenilenmesini engelle
+
+  const text = input.value.trim(); // baştaki ve sondaki boşlukları sil
+  if (text === "") return;         // boş görev ekleme
+
+  // 3) Görevi ekle, sayıları güncelle ve kaydet
+  addTask(text, false);
+  updateCounter();
+  saveTasks();
+
+  // 4) Kutuyu temizle, imleci kutuda tut
+  input.value = "";
+  input.focus();
+});
+
+// 5) Sayfa açılınca kayıtlı görevleri geri getir
+const savedTasks = JSON.parse(localStorage.getItem("minitask") || "[]");
+savedTasks.forEach(function (task) {
+  addTask(task.text, task.done);
+});
+updateCounter();
+</script>
+</body>
+</html>
